@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Rutul M. Patel — Laravel and Backend Developer building reliable web applications, REST APIs, and data-driven systems.">
+  <title>Rutul M. Patel | Laravel Developer</title>
+
+  <!-- No build step required: plain HTML, CSS, and lightweight vanilla JavaScript. -->
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #657084;
+      --paper: #ffffff;
+      --soft: #f6f7f9;
+      --line: #e6e9ef;
+      --accent: #ff2d20;
+      --accent-dark: #df2117;
+      --slate: #263247;
+      --radius: 18px;
+      --shadow: 0 14px 40px rgba(23, 32, 51, .07);
+      --max-width: 1120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--max-width), calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 92px 0; }
+    .section-soft { background: var(--soft); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; margin: 0 0 12px;
+      color: var(--accent-dark); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.18; letter-spacing: -.035em; }
+    h1 { max-width: 780px; margin-bottom: 22px; font-size: clamp(2.65rem, 6vw, 5rem); }
+    h2 { margin-bottom: 16px; font-size: clamp(2rem, 4vw, 3rem); }
+    h3 { font-size: 1.18rem; }
+    .section-intro { max-width: 660px; margin-bottom: 38px; color: var(--muted); font-size: 1.04rem; }
+    .accent { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .small { font-size: .9rem; }
+    .btn {
+      display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px;
+      padding: 11px 17px; border: 1px solid transparent; border-radius: 10px;
+      font-size: .92rem; font-weight: 750; cursor: pointer; transition: transform .2s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { border-color: var(--line); background: #fff; color: var(--ink); }
+    .btn-secondary:hover { border-color: #c7ced9; }
+    .btn-dark { background: var(--slate); color: #fff; }
+    .btn-small { min-height: 38px; padding: 8px 12px; font-size: .85rem; }
+    .icon { width: 18px; height: 18px; display: inline-block; flex: 0 0 auto; }
+    /* Navigation */
+    .site-header {
+      position: sticky; z-index: 50; top: 0; border-bottom: 1px solid rgba(230,233,239,.9);
+      background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: -.035em; white-space: nowrap; }
+    .brand-mark {
+      display: grid; width: 38px; height: 38px; place-items: center; border-radius: 11px;
+      background: var(--ink); color: #fff; font-size: .9rem; letter-spacing: -.06em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a:not(.btn) { color: #566174; font-size: .9rem; font-weight: 650; }
+    .nav-links a:not(.btn):hover, .nav-links a.active { color: var(--accent-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #fff; cursor: pointer; }
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 100px 0 88px; }
+    .hero::after {
+      position: absolute; z-index: -1; top: 0; right: -140px; width: 520px; height: 520px;
+      border: 1px solid #f1d9d7; border-radius: 50%; content: ""; box-shadow: 0 0 0 55px #fff, 0 0 0 56px #f7e9e8, 0 0 0 112px #fff, 0 0 0 113px #f8eeee;
+      opacity: .75;
+    }
+    .availability { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 25px; padding: 7px 12px; border: 1px solid #dfeee5; border-radius: 99px; background: #f5fbf7; color: #246a43; font-size: .82rem; font-weight: 700; }
+    .availability-dot { width: 8px; height: 8px; border-radius: 50%; background: #2ca568; box-shadow: 0 0 0 4px #dff3e7; }
+    .hero-copy { max-width: 760px; }
+    .hero h1 span { display: block; }
+    .hero-summary { max-width: 660px; margin-bottom: 28px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 29px; }
+    .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; color: #566174; font-size: .9rem; font-weight: 700; }
+    .social-links a { display: inline-flex; align-items: center; gap: 7px; }
+    .social-links a:hover { color: var(--accent-dark); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 25px; margin-top: 52px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .meta-item { min-width: 130px; }
+    .meta-number { display: block; font-size: 1.4rem; font-weight: 850; letter-spacing: -.04em; }
+    .meta-label { color: var(--muted); font-size: .83rem; }
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: start; }
+    .about-copy p { color: var(--muted); }
+    .principles { display: grid; gap: 13px; }
+    .principle { display: flex; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .principle-icon { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: #fff0ef; color: var(--accent-dark); font-weight: 900; }
+    .principle h3 { margin-bottom: 5px; font-size: 1rem; }
+    .principle p { margin: 0; color: var(--muted); font-size: .88rem; }
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .skill-card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .skill-card h3 span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #f0f2f6; font-size: .9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { display: inline-flex; padding: 6px 10px; border: 1px solid #e7eaf0; border-radius: 8px; background: #fafbfc; color: #465166; font-size: .81rem; font-weight: 650; }
+    /* Experience */
+    .timeline { position: relative; max-width: 850px; margin-left: 6px; padding-left: 30px; border-left: 2px solid #e7eaf0; }
+    .timeline-item { position: relative; padding: 0 0 34px 16px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before { position: absolute; top: 5px; left: -39px; width: 14px; height: 14px; border: 3px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px #ffd7d4; content: ""; }
+    .timeline-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-bottom: 5px; }
+    .timeline-top h3 { margin: 0; }
+    .timeline-date { color: var(--accent-dark); font-size: .85rem; font-weight: 800; }
+    .timeline-company { margin-bottom: 13px; color: var(--muted); font-size: .93rem; }
+    .timeline-item ul { padding-left: 19px; margin-bottom: 0; color: var(--muted); }
+    .timeline-item li { margin: 7px 0; }
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .project-card { display: flex; min-height: 100%; flex-direction: column; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .project-card:hover { transform: translateY(-4px); border-color: #d9dee8; box-shadow: var(--shadow); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .project-number { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: #fff0ef; color: var(--accent-dark); font-weight: 900; }
+    .project-type { color: #7a8494; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .project-card h3 { margin-bottom: 8px; }
+    .project-card .tagline { min-height: 48px; margin-bottom: 12px; color: var(--muted); font-size: .9rem; }
+    .project-card ul { padding-left: 18px; margin: 0 0 18px; color: #596477; font-size: .87rem; }
+    .project-card li { margin: 6px 0; }
+    .project-card .tags { margin-top: auto; margin-bottom: 20px; }
+    .project-card .tag { padding: 5px 8px; font-size: .73rem; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-actions a { display: inline-flex; align-items: center; gap: 6px; color: var(--slate); font-size: .82rem; font-weight: 800; }
+    .project-actions a:hover { color: var(--accent-dark); }
+    .project-note { margin-top: 24px; color: var(--muted); font-size: .87rem; }
+    /* Contact */
+    .contact-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; padding: clamp(24px, 5vw, 48px); border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+    .contact-panel h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+    .contact-details { display: grid; gap: 14px; margin-top: 26px; }
+    .contact-link { display: flex; align-items: flex-start; gap: 12px; color: #465166; overflow-wrap: anywhere; }
+    .contact-link strong { display: block; color: var(--ink); font-size: .9rem; }
+    .contact-link span { font-size: .9rem; }
+    .contact-symbol { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 11px; background: var(--soft); color: var(--accent-dark); font-weight: 900; }
+    .contact-form { display: grid; gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: .85rem; font-weight: 750; }
+    .field input, .field textarea { width: 100%; border: 1px solid #dfe3eb; border-radius: 10px; padding: 12px 13px; background: #fff; color: var(--ink); outline: none; }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,45,32,.1); }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .form-help { margin: 0; color: var(--muted); font-size: .8rem; }
+    footer { padding: 26px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .85rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a:hover { color: var(--accent-dark); }
+    .back-top { display: inline-flex; align-items: center; gap: 6px; font-weight: 750; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 3px solid rgba(255,45,32,.45); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 980px) {
+      .nav-links { gap: 15px; }
+      .nav-links a:not(.btn) { font-size: .84rem; }
+      .nav-actions .btn { padding-inline: 12px; }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(var(--max-width), calc(100% - 32px)); }
+      .section { padding: 70px 0; }
+      .hero { padding: 76px 0 62px; }
+      .hero::after { top: 110px; right: -320px; opacity: .4; }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 7px; }
+      .nav-actions .btn { display: none; }
+      .nav-links {
+        position: absolute; top: calc(100% + 1px); left: 0; right: 0; display: none;
+        align-items: stretch; flex-direction: column; gap: 0; padding: 10px 20px 18px;
+        border-bottom: 1px solid var(--line); background: #fff; box-shadow: 0 18px 24px rgba(23,32,51,.06);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a:not(.btn) { padding: 12px 4px; font-size: .95rem; }
+      .about-grid, .contact-panel { grid-template-columns: 1fr; gap: 30px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .hero-meta { gap: 18px; margin-top: 38px; }
+      .meta-item { min-width: 110px; }
+    }
+    @media (max-width: 520px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .hero-actions .btn-secondary { flex-basis: calc(50% - 6px); }
+      .social-links { gap: 13px; }
+      .timeline-top { display: block; }
+      .timeline-date { display: block; margin-top: 6px; }
+      .contact-panel { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Rutul Patel home">
+        <span class="brand-mark">RP.</span><span>Rutul Patel<span class="accent">.</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <!-- Resume PDF: place the file at assets/Rutul-Patel-Resume.pdf -->
+        <a class="btn btn-primary btn-small" href="assets/Rutul-Patel-Resume.pdf" download>Download Resume <span aria-hidden="true">↓</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-copy reveal">
+          <div class="availability"><span class="availability-dot"></span> Open to the right opportunity</div>
+          <p class="eyebrow">Laravel · Backend · REST APIs</p>
+          <h1>Hi, I'm Rutul.<span>I build <span class="accent">reliable web applications.</span></span></h1>
+          <p class="hero-summary">
+            Laravel Developer from Ahmedabad with <strong>6+ years of experience in the IT industry</strong>:
+            4 years in administration and accounts, and 2+ years of hands-on PHP and Laravel development.
+            I turn real business needs into practical, maintainable software.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          </div>
+          <div class="social-links" aria-label="Social profiles">
+            <a href="https://www.linkedin.com/in/rutulpatel09" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="mailto:rutulpatel911@gmail.com">Email <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-meta reveal" aria-label="Profile highlights">
+          <div class="meta-item"><span class="meta-number">6+ yrs</span><span class="meta-label">IT industry experience</span></div>
+          <div class="meta-item"><span class="meta-number">API-first</span><span class="meta-label">Backend problem-solving</span></div>
+          <div class="meta-item"><span class="meta-number">Business-minded</span><span class="meta-label">Practical delivery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="eyebrow">About me</p>
+            <h2>Code with context.<br><span class="accent">Solutions with purpose.</span></h2>
+            <p>
+              I'm a Laravel and backend developer who enjoys building dependable applications,
+              designing APIs, improving database workflows, and making existing systems easier to maintain.
+            </p>
+            <p>
+              My earlier experience in IT company administration and accounts taught me how teams operate,
+              why accurate data matters, and how business processes translate into software requirements.
+              I bring that operational perspective into development—alongside a focus on readable code,
+              thoughtful database design, and solving the problem behind the request.
+            </p>
+            <p>
+              I'm looking to grow with a team that values ownership, code quality, collaboration, and continuous learning.
+            </p>
+          </div>
+          <div class="principles reveal">
+            <article class="principle">
+              <div class="principle-icon" aria-hidden="true">01</div>
+              <div><h3>Maintainable backend code</h3><p>Clear structure, reusable logic, and practical MVC patterns.</p></div>
+            </article>
+            <article class="principle">
+              <div class="principle-icon" aria-hidden="true">02</div>
+              <div><h3>Business-first thinking</h3><p>Understand the workflow before choosing the implementation.</p></div>
+            </article>
+            <article class="principle">
+              <div class="principle-icon" aria-hidden="true">03</div>
+              <div><h3>Reliable delivery</h3><p>Careful validation, API testing, and attention to data accuracy.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <p class="eyebrow">Technical toolkit</p>
+        <h2>Skills I work with</h2>
+        <p class="section-intro">A practical toolkit for building, integrating, testing, and supporting web applications.</p>
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <h3><span aria-hidden="true">⌘</span> Backend development</h3>
+            <div class="tags">
+              <span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Eloquent ORM</span><span class="tag">REST APIs</span><span class="tag">API integration</span><span class="tag">Laravel Sanctum</span><span class="tag">Spatie Permission</span><span class="tag">Role-based access</span>
+            </div>
+          </article>
+          <article class="skill-card reveal">
+            <h3><span aria-hidden="true">▤</span> Database &amp; frontend</h3>
+            <div class="tags">
+              <span class="tag">MySQL</span><span class="tag">Blade</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">DataTables</span>
+            </div>
+          </article>
+          <article class="skill-card reveal">
+            <h3><span aria-hidden="true">⚙</span> Tools &amp; practices</h3>
+            <div class="tags">
+              <span class="tag">Composer</span><span class="tag">Apache</span><span class="tag">WAMP / XAMPP</span><span class="tag">Razorpay integration</span><span class="tag">PDF &amp; Excel export</span><span class="tag">API testing</span><span class="tag">Debugging</span><span class="tag">AI-assisted workflow</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="experience">
+      <div class="container">
+        <p class="eyebrow">Career journey</p>
+        <h2>Experience that connects technology and operations</h2>
+        <p class="section-intro">A mix of hands-on application development and earlier business operations experience.</p>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-top">
+              <h3>Laravel Developer</h3>
+              <span class="timeline-date">Feb 2025 – Present</span>
+            </div>
+            <p class="timeline-company">IV Infotech · Ahmedabad, Gujarat</p>
+            <ul>
+              <li>Develop and maintain Laravel-based web applications.</li>
+              <li>Build and integrate RESTful APIs, with testing.</li>
+              <li>Work on multi-tenant and CRM-style applications.</li>
+              <li>Use AI-assisted tools for debugging and faster development.</li>
+            </ul>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-top">
+              <h3>PHP Developer / Administration &amp; Accounts</h3>
+              <span class="timeline-date">Aug 2020 – Jan 2025</span>
+            </div>
+            <p class="timeline-company">Quarks Systems · Ahmedabad, Gujarat</p>
+            <ul>
+              <li>Developed dynamic websites and web software in PHP and Laravel for multiple clients.</li>
+              <li>Built Laravel applications including multi-tenant systems, CRMs and invoicing and billing tools.</li>
+              <li>Handled administration and accounts work alongside development, building strong habits around data accuracy and follow-through.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="eyebrow">Selected work</p>
+        <h2>Projects that show how I think</h2>
+        <p class="section-intro">A selection of Laravel web applications and APIs, from billing and inventory systems to HR, education and recruitment platforms.</p>
+        <div class="projects-grid">
+          <!-- PROJECT CARD 1 -->
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-number">01</span><span class="project-type">Web application</span></div>
+            <h3>ABC Online – Multi-Tenant Animal Welfare & Healthcare SaaS Platform</h3>
+            <p class="tagline">A multi-tenant SaaS application designed for municipalities, NGOs, and veterinary organizations to manage Animal Birth Control (ABC), Anti-Rabies Vaccination (ARV), Dog Fierce Control (DFC), and multi-tier pharmaceutical inventory with dynamic licensing.</p>
+            <ul>
+              <li>Dynamic License & Multi-Tenancy Architecture: Implemented hierarchical tenant isolation (Superadmin ➔ Tenant Admin ➔ Subusers) with dynamic per-project feature licensing (ABC, ARV, DFC, Stock, Logs).</li>
+              <li>Geo-Fenced Release Verification: Integrated GPS coordinate capture during animal intake and built an automated release verification algorithm (default 100m radius threshold) with compulsory audit remarks on deviations.</li>
+              <li>Smart RFID & Vaccination Lifecycle: Engineered an automated RFID tracking system with historical dosage intervals, visual re-vaccination alerts based on project-configured schedules, and non-destructive audit logging.</li>
+              <li>Multi-Warehouse Stock Management: Architected a 2-step approval workflow for inventory transfers between central yards and city units, featuring automated ledger accounting and real-time stock locks.</li>
+              <li>Hybrid RBAC + Direct Permission Engine: Custom authorization model allowing granular user-level permission overrides on top of standard role assignments, powered by Laravel Multi-Guard (web and stock).</li>
+            </ul>
+            <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span></div>
+                      </article>
+          <!-- PROJECT CARD 2 -->
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-number">02</span><span class="project-type">Web application + API</span></div>
+            <h3>Takshashila – Coaching Institute Management System</h3>
+            <p class="tagline">A client project: a multi-branch management system for a coaching institute covering admissions, fees, attendance, exams and staff operations, with a REST API for its mobile app.</p>
+            <ul>
+              <li>Exam &amp; Result Announcement: built exam management and result announcement with result export and PDF download.</li>
+              <li>Student of the Month: developed leaderboard calculation, declaration and status management, available in both the admin panel and the API.</li>
+              <li>Student Operations: implemented the student ID card PDF export, fee editing, and assigning a student to multiple batches.</li>
+              <li>Access Control: built separate role-wise and user-wise permission management for Income &amp; Expense heads, on top of Spatie Laravel Permission.</li>
+              <li>To-Do Task Module: built task assignment with approve/reject and carry-forward workflows.</li>
+              <li>REST API &amp; Maintenance: created Laravel Sanctum API endpoints consumed by the mobile app built by a separate developer, and resolved production bugs across modules.</li>
+            </ul>
+            <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">REST API</span><span class="tag">Sanctum</span><span class="tag">Spatie Permission</span><span class="tag">DataTables</span></div>
+          </article>
+          <!-- PROJECT CARD 3 -->
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-number">03</span><span class="project-type">Web application</span></div>
+            <h3>Billstack – Contractor Bill Management System</h3>
+            <p class="tagline">A multi-division billing system for managing contractor bills, where every division works in its own isolated data space, with price adjustment calculation and PDF/Excel export.</p>
+            <ul>
+              <li>Division-Wise Data Isolation: each division (for example, separate divisions for different districts) has its own users and data, and no division can view or access another division’s records.</li>
+              <li>User Management: a super admin creates divisions and their users, and each division can have additional users working within that division’s data.</li>
+              <li>Master &amp; Agreement Modules: agency, work, work item and price component masters, plus work agreements with bulk item upload.</li>
+              <li>Billing &amp; Export: bill creation and editing with bill items, PDF and Excel export in a fixed bill format, and merged ZIP export of multiple bills.</li>
+              <li>Price Adjustment: adjustment calculation from monthly price indices, baselines and a configurable adjustment factor.</li>
+              <li>Data Security: sensitive data stored encrypted at the application level, with a command to encrypt existing records.</li>
+            </ul>
+            <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">DomPDF</span><span class="tag">Excel Export</span><span class="tag">Encryption</span></div>
+          </article>
+          <!-- PROJECT CARD 4 -->
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-number">04</span><span class="project-type">REST API</span></div>
+            <h3>Zobpot – Internship Module API</h3>
+            <p class="tagline">A client project: the REST API for the internship module of a job and internship platform, covering internship posting, applications, task-based evaluation, payments and certificates for both companies and candidates.</p>
+            <ul>
+              <li>Company-Side Management: companies add, edit, delete and activate or deactivate internships, with perks, benefits and general instructions.</li>
+              <li>Admin Approval: every new internship is reviewed by an admin who approves or rejects it, and the admin can also add, edit and delete internships. Only approved internships are shown to candidates.</li>
+              <li>Task Workflow: companies assign tasks, candidates submit their work, and companies review submissions with feedback and marks.</li>
+              <li>Candidate Flow: browse internships, submit college details, pay through Razorpay and apply, then track applied internships and assigned tasks.</li>
+              <li>Certificates: generate, preview and download internship completion certificates as PDF.</li>
+              <li>Wishlist &amp; Reviews: save internships to a wishlist and add or view internship reviews.</li>
+            </ul>
+            <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">REST API</span><span class="tag">Razorpay</span><span class="tag">DomPDF</span></div>
+          </article>
+          <!-- PROJECT CARD 5 -->
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-number">05</span><span class="project-type">Web application</span></div>
+            <h3>Employee Management CRM</h3>
+            <p class="tagline">An internal company CRM for managing staff, projects, daily work tracking, leave and payroll, with separate admin and staff panels.</p>
+            <ul>
+              <li>Staff Management: staff profiles, branch, department and designation masters, and project assignment with visibility control.</li>
+              <li>Project Tracking: projects with scopes, change requests, completion tracking and overtime project reports.</li>
+              <li>Work Tracking: daily activity and end-of-day reports, login/logout, break and idle tracking, and an approval flow for exclude requests.</li>
+              <li>Leave Management: leave types, paid/unpaid approvals, accrual rules, balance reports and a leave calendar.</li>
+              <li>Payroll: salary templates and components, payslip PDF generation, statutory reports, loans, increments and full-and-final settlement.</li>
+              <li>Audit Logs: change history recorded across the system.</li>
+            </ul>
+            <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">DomPDF</span><span class="tag">Excel Export</span><span class="tag">Audit Logging</span></div>
+          </article>
+          <!-- PROJECT CARD 6 -->
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-number">06</span><span class="project-type">SaaS web application</span></div>
+            <h3>Invoice CRM – Multi-Tenant Billing &amp; Inventory System</h3>
+            <p class="tagline">A multi-tenant, multi-branch SaaS for GST billing and inventory, covering invoicing, stock tracking, account registers and reports. New features are still being added.</p>
+            <ul>
+              <li>Multi-Tenant Setup: a super admin manages tenants and switches into them, with multi-branch support, financial years, dynamic roles and user-wise permissions.</li>
+              <li>Billing Workflows: sales, purchase, proforma, credit note and delivery challan flows, with stock updates and automatic reversal on cancellation.</li>
+              <li>Invoice Output: PDF, 80mm thermal print and bulk PDF download, with WhatsApp and email sharing.</li>
+              <li>E-Way Bill: redirects to the E-way bill portal and sends invoice data as JSON to auto-fill the E-way bill details.</li>
+              <li>Inventory: opening stock, low and zero stock tracking, item history, and barcode lookup and sticker printing.</li>
+              <li>Accounts &amp; Reports: receipt and payment vouchers, receivables, payables and GST summary, HSN summary, party statement, profit margin and branch-wise stock reports, plus a dashboard with monthly sales and purchase charts.</li>
+            </ul>
+            <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">DomPDF</span><span class="tag">Multi-Tenant</span><span class="tag">GST</span></div>
+          </article>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section section-soft" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <p class="eyebrow">Let's connect</p>
+            <h2>Have a role or project in mind?</h2>
+            <p class="muted">I'm interested in opportunities where I can contribute to backend development, learn from experienced engineers, and help deliver useful products.</p>
+            <div class="contact-details">
+              <a class="contact-link" href="mailto:rutulpatel911@gmail.com"><span class="contact-symbol" aria-hidden="true">@</span><span><strong>Email</strong>rutulpatel911@gmail.com</span></a>
+              <a class="contact-link" href="tel:+919824635275"><span class="contact-symbol" aria-hidden="true">☎</span><span><strong>Phone</strong>+91 98246 35275</span></a>
+              <a class="contact-link" href="https://www.linkedin.com/in/rutulpatel09" target="_blank" rel="noopener noreferrer"><span class="contact-symbol" aria-hidden="true">in</span><span><strong>LinkedIn</strong>Connect professionally ↗</span></a>
+              <div class="contact-link"><span class="contact-symbol" aria-hidden="true">⌖</span><span><strong>Location</strong>Ahmedabad, Gujarat, India</span></div>
+            </div>
+          </div>
+          <div>
+            <!-- Static GitHub Pages cannot process form submissions on its own.
+                 This form opens the visitor's email app using a mailto link. -->
+            <form class="contact-form" id="contactForm">
+              <div class="field"><label for="visitorName">Your name</label><input id="visitorName" name="name" autocomplete="name" placeholder="Jane Smith" required></div>
+              <div class="field"><label for="visitorEmail">Your email</label><input id="visitorEmail" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></div>
+              <div class="field"><label for="visitorMessage">How can I help?</label><textarea id="visitorMessage" name="message" placeholder="Tell me a little about the opportunity..." required></textarea></div>
+              <button class="btn btn-primary" type="submit">Compose email <span aria-hidden="true">↗</span></button>
+              <p class="form-help" id="formHelp">Your email app will open with the message ready to send. Nothing is stored on this website.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Rutul M. Patel. Built with care.</span>
+      <div class="footer-links">
+        <a href="#home" class="back-top">Back to top ↑</a>
+        <a href="https://www.linkedin.com/in/rutulpatel09" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Keep navigation usable on small screens.
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.innerHTML = isOpen
+        ? '<span aria-hidden="true">✕</span> Close'
+        : '<span aria-hidden="true">☰</span> Menu';
+    });
+
+    // Close the mobile menu after selecting a section.
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '<span aria-hidden="true">☰</span> Menu';
+      });
+    });
+
+    // Reveal sections as they enter the viewport; respect reduced-motion preferences.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+
+    // Highlight the active navigation item while scrolling.
+    const sections = document.querySelectorAll('main section[id]');
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.querySelectorAll('a').forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    // Update the footer year automatically.
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // GitHub Pages is static: this form creates a mailto draft, not a server submission.
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = document.getElementById('visitorName').value.trim();
+      const email = document.getElementById('visitorEmail').value.trim();
+      const message = document.getElementById('visitorMessage').value.trim();
+      const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:rutulpatel911@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
